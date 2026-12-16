@@ -10,7 +10,7 @@ This file applies to `E:\Project\AI\RuneReader` and everything below it. It over
 
 ## Toolchain
 
-- Flutter 3.47.7 (stable) with Dart 3.13.5, installed project-locally at `.sdk\flutter`.
+- Flutter 3.47.9 (stable) with Dart 3.13.7, installed project-locally at `.sdk\flutter`.
 - Android SDK installed project-locally at `.sdk\android` (platform 36, build-tools 36.0.0, platform-tools, NDK 28.2.13676358; CMake 3.22.1 is fetched by AGP on demand). The machine-wide SDK at `C:\Users\runed\AppData\Local\Android\Sdk` has stripped packages (no `android.jar`, no NDK `build/cmake`) and must not be used for builds.
 - `.sdk\` is git-ignored. Never use the global Flutter at `C:\envs\flutter`.
 - Build and run through the wrapper, which points `ANDROID_HOME` at `.sdk\android` and isolates `LOCALAPPDATA` from stale `AndroidStudio*` folders that crash the Flutter tool:
@@ -20,7 +20,7 @@ This file applies to `E:\Project\AI\RuneReader` and everything below it. It over
   - `.\tool\flutter.ps1 build apk --debug`
   - `.\tool\flutter.ps1 run -d emulator-5554`
 - Restore on a fresh checkout:
-  - `git clone --depth 1 --branch 3.47.7 https://github.com/flutter/flutter.git .sdk\flutter`
+  - `git clone --depth 1 --branch 3.47.9 https://github.com/flutter/flutter.git .sdk\flutter`
   - copy `licenses\android-sdk-license` from the machine SDK into `.sdk\android\licenses\`, then
     `& C:\Users\runed\AppData\Local\Android\Sdk\cmdline-tools\latest\bin\sdkmanager.bat --sdk_root=.sdk\android platforms/android-36 build-tools/36.0.0 platform-tools ndk/28.2.13676358`
     (the current `sdkmanager` wrapper expects `/`-separated package paths).
