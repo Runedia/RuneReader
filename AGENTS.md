@@ -24,6 +24,7 @@ This file applies to `E:\Project\AI\RuneReader` and everything below it. It over
   - copy `licenses\android-sdk-license` from the machine SDK into `.sdk\android\licenses\`, then
     `& C:\Users\runed\AppData\Local\Android\Sdk\cmdline-tools\latest\bin\sdkmanager.bat --sdk_root=.sdk\android platforms/android-36 build-tools/36.0.0 platform-tools ndk/28.2.13676358`
     (the current `sdkmanager` wrapper expects `/`-separated package paths).
+- After any dependency change (`pubspec.lock`), run `.\tool\flutter.ps1 clean` before building a release APK. Gradle decides whether to recompile Dart from the input list in `build/app/intermediates/flutter/release/flutter_build.d`, which omits `pubspec.lock` and `.dart_tool/package_config.json`. A lock-only change therefore leaves the old `libapp.so` in place while the Kotlin plugin code is updated, and the app fails at startup (for example `NoSuchMethodError` from a JNI binding).
 - `android/gradle.properties` sets `kotlin.incremental=false`: plugin sources in the pub cache (C:) and build output (E:) on different drives break Kotlin incremental caches.
 - JDK: Zulu 21 (`JAVA_HOME`).
 - Package manager: pub (`pubspec.lock` is committed).
